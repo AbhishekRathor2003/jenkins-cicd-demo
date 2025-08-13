@@ -1,0 +1,43 @@
+# app.py
+def main():
+    print("Hello from CI/CD Pipeline!")
+
+if __name__ == "__main__":
+    main()
+# test_app.py
+import unittest
+from app import main
+
+class TestApp(unittest.TestCase):
+    def test_main(self):
+        self.assertIsNone(main())  # main() just prints, so returns None
+
+if __name__ == '__main__':
+    unittest.main()
+pipeline {
+    agent any
+
+    stages {
+        stage('Build') {
+            steps {
+                echo 'Building Application...'
+                sh 'python3 app.py'
+            }
+        }
+        stage('Test') {
+            steps {
+                echo 'Running Tests...'
+                sh 'python3 -m unittest test_app.py'
+            }
+        }
+        stage('Deploy') {
+            steps {
+                echo 'Deploying Application...'
+                sh 'echo Deployment simulated!'
+            }
+        }
+    }
+}
+git add .
+git commit -m "Initial CI/CD demo"
+git push origin main
